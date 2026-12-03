@@ -95,30 +95,47 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="stylesheet" href="../shared.css"/>
 
   <style>
-    /* Professional theme: navy + teal, serif body, clean sans headings */
+    /* Theme: midnight blue + royal blue, serif body, clean sans headings */
     :root{
-      --pro-ink:#12263F;
-      --pro-text:#2B3A4A;
-      --pro-muted:#5B6B7C;
-      --pro-accent:#0F766E;
-      --pro-accent-dark:#0B5A54;
-      --pro-surface:#F5F7FA;
-      --pro-border:#D9E0E7;
-      --pro-warn-bg:#FFF7ED;
+      --pro-ink:#0F172A;
+      --pro-text:#1E293B;
+      --pro-muted:#64748B;
+      --pro-accent:#2563EB;
+      --pro-accent-dark:#1D4ED8;
+      --pro-surface:#F8FAFC;
+      --pro-border:#D8E0EA;
+      --pro-warn-bg:#FFFBEB;
       --pro-warn:#B45309;
     }
-    body{background:#EEF3F8;color:var(--pro-text);}
+    body{background:#F1F5F9;color:var(--pro-text);}
     nav{background:#FFFFFF;border-bottom:1px solid var(--pro-border);box-shadow:none;}
     nav .logo-text,nav .nav-links a{color:var(--pro-ink);}
     nav .nav-links a:hover,nav .nav-links a[aria-current="page"]{color:var(--pro-accent);}
     .nav-cta,.btn{background:var(--pro-accent);color:#FFFFFF;border:0;border-radius:6px;box-shadow:none;}
     .nav-cta:hover,.btn:hover{background:var(--pro-accent-dark);}
 
-    .post-header{max-width:760px;margin-left:auto;margin-right:auto;text-align:left;}
-    .post-header h1{font-family:'Inter',system-ui,sans-serif;font-weight:700;color:var(--pro-ink);letter-spacing:-.02em;line-height:1.2;}
-    .blog-tag{background:transparent;color:var(--pro-accent);border:1px solid var(--pro-accent);border-radius:4px;}
-    .post-meta{color:var(--pro-muted);}
-    .post-banner{border-radius:8px;border:1px solid var(--pro-border);box-shadow:none;}
+    header.post-header{
+      max-width:none;width:100%;margin:0;box-sizing:border-box;text-align:left;
+      padding:56px max(24px, calc((100% - 760px) / 2)) 52px;
+      background:linear-gradient(135deg,#0F172A 0%,#16264F 55%,#1D4ED8 100%);
+      border:0;border-radius:0;
+    }
+    header.post-header h1{
+      font-family:'Inter',system-ui,sans-serif;font-weight:700;
+      font-size:clamp(1.9rem,4.2vw,2.8rem);line-height:1.18;letter-spacing:-.02em;
+      color:#FFFFFF;margin:16px 0 18px;
+    }
+    header.post-header .blog-tag{
+      display:inline-block;width:auto;padding:5px 12px;border-radius:999px;
+      background:rgba(255,255,255,.12);color:#DCE7FF;border:1px solid rgba(255,255,255,.3);
+      font-size:.8rem;font-weight:600;
+    }
+    header.post-header .post-meta{display:flex;flex-wrap:wrap;gap:8px 20px;color:#C7D6F5;font-size:.9rem;}
+    header.post-header .post-meta span{color:#C7D6F5;display:inline-flex;align-items:center;gap:6px;}
+    img.post-banner{
+      display:block;width:calc(100% - 48px);max-width:760px;height:auto;margin:28px auto 0;
+      border-radius:10px;border:1px solid var(--pro-border);box-shadow:0 8px 28px rgba(15,23,42,.12);
+    }
 
     .post-body{
       max-width:720px;
@@ -183,10 +200,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     body::before{
       content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none;
       background:
-        radial-gradient(520px 380px at 18% 22%, rgba(15,118,110,.22), transparent 70%),
-        radial-gradient(640px 460px at 82% 28%, rgba(37,80,150,.18), transparent 70%),
-        radial-gradient(560px 420px at 55% 85%, rgba(15,118,110,.16), transparent 70%),
-        radial-gradient(420px 320px at 8% 82%, rgba(37,80,150,.12), transparent 70%);
+        radial-gradient(520px 380px at 18% 22%, rgba(37,99,235,.22), transparent 70%),
+        radial-gradient(640px 460px at 82% 28%, rgba(99,102,241,.18), transparent 70%),
+        radial-gradient(560px 420px at 55% 85%, rgba(37,99,235,.16), transparent 70%),
+        radial-gradient(420px 320px at 8% 82%, rgba(99,102,241,.12), transparent 70%);
       animation:bgFloat 26s ease-in-out infinite alternate;
       will-change:transform;
     }
@@ -281,7 +298,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <span><i class="ti ti-package"></i> Scam alerts</span>
   </div>
 </header>
-<img class="post-banner" src="banner-delivery-sms.png" alt="Is this delivery text real or fake — banner illustration"/>
+<img class="post-banner" src="banner-delivery-sms.png" alt="Is this delivery text real or fake — banner illustration" onerror="this.style.display='none'"/>
 
 <article class="post-body">
   <p>Picture this. You're halfway through making dinner and your phone buzzes. "Your package is on hold. Pay a small redelivery fee to release it." It's a dollar or two. You did order something last week. Your thumb is already hovering over the link.</p>
@@ -312,7 +329,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <p>This is the classic. The text says your parcel couldn't be delivered because of an incomplete address, a missed attempt, or a customs problem, and you need to pay a small fee to try again.</p>
 
   <div class="post-screenshot-wrap">
-    <img src="delivery-sms-example.png" alt="Example of a fake delivery text message asking for a redelivery fee"/>
+    <img src="delivery-sms-example.png" alt="Example of a fake delivery text message asking for a redelivery fee" onerror="this.parentNode.style.display='none'"/>
     <div class="post-screenshot-caption">A mocked-up example of a typical fake delivery text, made for this article. Not a real message.</div>
   </div>
 
