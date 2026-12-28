@@ -1,17 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="nfBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#2563EB"/>
-      <stop offset="55%" stop-color="#7C3AED"/>
-      <stop offset="100%" stop-color="#EC4899"/>
-    </linearGradient>
-    <linearGradient id="nfShield" x1="16" y1="12" x2="48" y2="52" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
-      <stop offset="100%" stop-color="#DBEAFE" stop-opacity="0.9"/>
+    <linearGradient id="nfFavBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="55%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="url(#nfBg)"/>
-  <path d="M32 11L15 18.5V31.5C15 42.2 22.3 50.8 32 53.5C41.7 50.8 49 42.2 49 31.5V18.5L32 11Z" fill="url(#nfShield)" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
-  <circle cx="32" cy="31" r="10.5" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.75" stroke-dasharray="4 3"/>
-  <path d="M25.5 31.5L30 36L39.5 26" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect width="64" height="64" rx="16" fill="url(#nfFavBg)"/>
+  <path d="M16 44V22L28 40V22" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16 22C24 12 40 12 48 21" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 3.5"/>
+  <path d="M46 15L47.8 19.2L52 21L47.8 22.8L46 27L44.2 22.8L40 21L44.2 19.2L46 15Z" fill="#38BDF8"/>
+  <path d="M51 12C54.5 14.5 56 18.5 55.5 22.5" stroke="#BAE6FD" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="38" cy="37" r="4" fill="#38BDF8"/>
 </svg>
