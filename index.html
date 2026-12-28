@@ -15,6 +15,7 @@
   <meta name="description" content="Check WhatsApp, email & news messages for scam and spam patterns free, in seconds. Plus guides to help you and your family spot fake news online." />
   <link rel="canonical" href="https://nofakey-ai.github.io/" />
   <meta name="robots" content="index, follow" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -169,16 +170,26 @@
     }
 
     .logo-icon {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #3B82F6 0%, #7C3AED 100%);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
-      font-size: 18px;
+      overflow: hidden;
       box-shadow: 0 4px 16px rgba(59, 130, 246, 0.35);
+      transition: transform 0.35s var(--ease-out), box-shadow 0.35s ease;
+    }
+
+    .logo:hover .logo-icon {
+      transform: scale(1.07) rotate(-3deg);
+      box-shadow: 0 6px 22px rgba(124, 58, 237, 0.5);
+    }
+
+    .logo-icon svg {
+      width: 36px;
+      height: 36px;
+      display: block;
     }
 
     .logo-text span {
@@ -553,6 +564,8 @@
 
     /* ===== PROMPT / CHECKER BOX (DESIGN.COM STYLE) ===== */
     .checker-card {
+      position: relative;
+      overflow: hidden;
       width: 100%;
       background: rgba(24, 24, 34, 0.85);
       backdrop-filter: blur(24px);
@@ -564,6 +577,112 @@
       box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
       animation: fadeUp 0.8s var(--ease-out) 0.24s both;
+    }
+
+    .checker-card.scanning::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -40%;
+      width: 40%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #60A5FA, #A78BFA, #EC4899, transparent);
+      animation: scanSweep 1.1s ease-in-out infinite;
+    }
+
+    @keyframes scanSweep {
+      0% { left: -40%; }
+      100% { left: 100%; }
+    }
+
+    .checker-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .clear-btn {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.72);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .clear-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .live-api-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+
+    .live-api-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue-dark);
+      margin-bottom: 8px;
+    }
+
+    .live-api-items {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--gray-700);
+    }
+
+    .live-api-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.45;
+    }
+
+    .live-api-item a {
+      color: var(--blue-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .live-api-item a:hover {
+      text-decoration: underline;
+    }
+
+    .matched-phrases {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .phrase-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(239, 68, 68, 0.12);
+      color: #991B1B;
+      border: 1px solid rgba(239, 68, 68, 0.25);
     }
 
     .checker-card:focus-within {
@@ -1557,7 +1676,17 @@
   <nav id="navbar">
     <a href="#" class="logo">
       <div class="logo-icon">
-        <svg class="icon" viewBox="0 0 24 24"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" /><path d="M15 19l2 2l4 -4" /></svg>
+        <svg viewBox="0 0 64 64" fill="none">
+          <defs>
+            <linearGradient id="nfNavBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2563EB"/><stop offset="55%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#EC4899"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="url(#nfNavBg)"/>
+          <path d="M32 11L15 18.5V31.5C15 42.2 22.3 50.8 32 53.5C41.7 50.8 49 42.2 49 31.5V18.5L32 11Z" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="32" cy="31" r="10.5" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="1.75" stroke-dasharray="4 3"/>
+          <path d="M25.5 31.5L30 36L39.5 26" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
       </div>
       <span class="logo-text">Nofakey<span>.ai</span></span>
     </a>
@@ -1698,7 +1827,10 @@
               <i class="ti ti-share"></i> Social
             </button>
           </div>
-          <span class="char-count" id="charCount">0 characters</span>
+          <div class="checker-tools">
+            <button type="button" class="clear-btn" id="clearBtn" onclick="clearChecker()"><i class="ti ti-x"></i> Clear</button>
+            <span class="char-count" id="charCount">0 characters</span>
+          </div>
         </div>
 
         <label for="newsInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Paste the text you want checked</label>
@@ -1708,10 +1840,10 @@
         <div class="checker-bottom-bar">
           <div class="example-chips">
             <span class="example-label">Try example:</span>
-            <button type="button" class="example-chip" onclick="loadExample('lottery')">🏆 Lottery win</button>
-            <button type="button" class="example-chip" onclick="loadExample('bank')">🏦 Bank alert</button>
-            <button type="button" class="example-chip" onclick="loadExample('job')">💼 Job offer</button>
-            <button type="button" class="example-chip" onclick="loadExample('safe')">✅ Normal</button>
+            <button type="button" class="example-chip" onclick="loadExample('lottery')"><i class="ti ti-trophy"></i> Lottery win</button>
+            <button type="button" class="example-chip" onclick="loadExample('bank')"><i class="ti ti-building-bank"></i> Bank alert</button>
+            <button type="button" class="example-chip" onclick="loadExample('job')"><i class="ti ti-briefcase"></i> Job offer</button>
+            <button type="button" class="example-chip" onclick="loadExample('safe')"><i class="ti ti-circle-check"></i> Normal</button>
           </div>
 
           <button class="check-btn" id="checkBtn" onclick="checkNews()">
@@ -1736,7 +1868,15 @@
             <div class="trust-bar-bg"><div class="trust-bar-fill" id="trustBar" style="width:0%"></div></div>
           </div>
           <p id="resultText" style="margin-top:10px;font-size:14.5px;line-height:1.55;"></p>
+          <div class="matched-phrases" id="matchedPhrases"></div>
           <div class="result-signals" id="resultSignals"></div>
+          <div class="live-api-box" id="liveApiBox" style="display:none;">
+            <div class="live-api-header">
+              <span><i class="ti ti-world-check"></i> Live Web Verification (Free API)</span>
+              <span id="liveApiStatus">Checking...</span>
+            </div>
+            <div class="live-api-items" id="liveApiItems"></div>
+          </div>
           <div class="result-tips" id="resultTips"></div>
           <div class="result-guide" id="resultGuide"></div>
           <button type="button" class="share-btn" id="shareBtn" onclick="shareResult()">
@@ -2001,7 +2141,12 @@
       <div class="footer-brand">
         <div class="logo">
           <div class="logo-icon">
-            <svg class="icon" viewBox="0 0 24 24"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" /><path d="M15 19l2 2l4 -4" /></svg>
+            <svg viewBox="0 0 64 64" fill="none">
+              <rect width="64" height="64" rx="16" fill="url(#nfNavBg)"/>
+              <path d="M32 11L15 18.5V31.5C15 42.2 22.3 50.8 32 53.5C41.7 50.8 49 42.2 49 31.5V18.5L32 11Z" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle cx="32" cy="31" r="10.5" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="1.75" stroke-dasharray="4 3"/>
+              <path d="M25.5 31.5L30 36L39.5 26" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </div>
           <span class="logo-text">Nofakey<span>.ai</span></span>
         </div>
@@ -2160,13 +2305,33 @@
     }
 
     function updateCount() {
-      var len = document.getElementById('newsInput').value.length;
+      var val = document.getElementById('newsInput').value;
+      var len = val.length;
       var countEl = document.getElementById('charCount');
+      var clearBtn = document.getElementById('clearBtn');
       countEl.textContent = len + ' character' + (len !== 1 ? 's' : '');
-      if (len > 0) countEl.classList.add('active');
-      else countEl.classList.remove('active');
+      if (len > 0) {
+        countEl.classList.add('active');
+        if (clearBtn) clearBtn.style.display = 'inline-flex';
+      } else {
+        countEl.classList.remove('active');
+        if (clearBtn) clearBtn.style.display = 'none';
+      }
       document.getElementById('fieldError').style.display = 'none';
     }
+
+    function clearChecker() {
+      document.getElementById('newsInput').value = '';
+      document.getElementById('result').style.display = 'none';
+      updateCount();
+      document.getElementById('newsInput').focus();
+    }
+
+    document.getElementById('newsInput').addEventListener('keydown', function(e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        checkNews();
+      }
+    });
 
     // ===== SHOWCASE FILTER & TEST =====
     function filterShowcase(btn, category) {
@@ -2223,11 +2388,16 @@
       var lower = raw.toLowerCase();
       var score = 100;
       var matchedSignals = [];
+      var matchedKeywords = [];
 
       SIGNAL_CATEGORIES.forEach(function(cat) {
-        if (cat.keywords.some(function(kw) { return lower.indexOf(kw) !== -1; })) {
+        var hits = cat.keywords.filter(function(kw) { return lower.indexOf(kw) !== -1; });
+        if (hits.length) {
           score -= cat.weight;
           matchedSignals.push(cat);
+          hits.forEach(function(h) {
+            if (matchedKeywords.indexOf(h) === -1) matchedKeywords.push(h);
+          });
         }
       });
       URL_CHECKS.forEach(function(check) {
@@ -2236,6 +2406,17 @@
           matchedSignals.push(check);
         }
       });
+
+      var letters = raw.replace(/[^a-zA-Z]/g, '');
+      var caps = raw.replace(/[^A-Z]/g, '');
+      if (letters.length > 20 && (caps.length / letters.length) > 0.45) {
+        score -= 8;
+        matchedSignals.push({ id: 'caps', label: 'Heavy use of ALL-CAPS shouting', icon: 'alert-triangle', weight: 8 });
+      }
+      if ((raw.match(/!/g) || []).length >= 3) {
+        score -= 5;
+        matchedSignals.push({ id: 'bangs', label: 'Multiple exclamation marks used for pressure', icon: 'alert-triangle', weight: 5 });
+      }
 
       score = Math.max(3, Math.min(97, score));
 
@@ -2247,7 +2428,97 @@
         }
       }
 
-      return { score: score, signals: matchedSignals, guide: guide };
+      return { score: score, signals: matchedSignals, keywords: matchedKeywords.slice(0, 8), guide: guide };
+    }
+
+    function extractDomains(raw) {
+      var matches = raw.match(/\b(?:https?:\/\/)?([a-z0-9-]+(?:\.[a-z0-9-]+)+)(?:\/[^\s]*)?/gi) || [];
+      var domains = [];
+      matches.forEach(function(m) {
+        var host = m.replace(/^https?:\/\//i, '').split('/')[0].split(':')[0].toLowerCase();
+        if (host && host.indexOf('.') !== -1 && domains.indexOf(host) === -1) {
+          domains.push(host);
+        }
+      });
+      return domains.slice(0, 2);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, function(c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function runLiveApis(raw) {
+      var box = document.getElementById('liveApiBox');
+      var statusEl = document.getElementById('liveApiStatus');
+      var itemsEl = document.getElementById('liveApiItems');
+
+      if (raw.length < 20) {
+        box.style.display = 'none';
+        return;
+      }
+
+      box.style.display = 'block';
+      statusEl.textContent = 'Querying live sources...';
+      itemsEl.innerHTML = '<div class="live-api-item"><i class="ti ti-loader-2" style="animation:spin 0.8s linear infinite;"></i><span>Checking domains &amp; reference context...</span></div>';
+
+      var domains = extractDomains(raw);
+      var tasks = [];
+
+      domains.forEach(function(domain) {
+        tasks.push(
+          fetch('https://dns.google/resolve?name=' + encodeURIComponent(domain) + '&type=A')
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+              var hasRecords = data && data.Status === 0 && Array.isArray(data.Answer) && data.Answer.length > 0;
+              var isShortener = /^(bit\.ly|tinyurl\.com|t\.co|goo\.gl|is\.gd|cutt\.ly|rebrand\.ly|ow\.ly)$/i.test(domain);
+              if (isShortener) {
+                return '<div class="live-api-item"><i class="ti ti-link" style="color:#B45309;margin-top:2px;"></i><span><strong>DNS Check (' + escapeHtml(domain) + '):</strong> Active URL shortener — real destination is hidden.</span></div>';
+              } else if (hasRecords) {
+                return '<div class="live-api-item"><i class="ti ti-world-check" style="color:#057A55;margin-top:2px;"></i><span><strong>DNS Check (' + escapeHtml(domain) + '):</strong> Domain resolves (' + data.Answer.length + ' A record). Still verify it matches the official brand.</span></div>';
+              } else {
+                return '<div class="live-api-item"><i class="ti ti-world-off" style="color:#DC2626;margin-top:2px;"></i><span><strong>DNS Check (' + escapeHtml(domain) + '):</strong> Domain failed to resolve or is invalid.</span></div>';
+              }
+            })
+            .catch(function() { return ''; })
+        );
+      });
+
+      var queryWords = raw.replace(/https?:\/\/\S+/gi, '').replace(/[^a-zA-Z0-9\s]/g, ' ').trim().split(/\s+/).slice(0, 6).join(' ');
+      if (queryWords.length >= 6) {
+        tasks.push(
+          fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srlimit=2&srsearch=' + encodeURIComponent(queryWords))
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+              var results = data && data.query && data.query.search ? data.query.search : [];
+              if (!results.length) {
+                return '<div class="live-api-item"><i class="ti ti-search" style="color:#64748B;margin-top:2px;"></i><span><strong>Wikipedia Context:</strong> No direct reference article matched this phrasing — verify with trusted news outlets.</span></div>';
+              }
+              return results.map(function(item) {
+                var url = 'https://en.wikipedia.org/wiki/' + encodeURIComponent(item.title.replace(/ /g, '_'));
+                return '<div class="live-api-item"><i class="ti ti-book-2" style="color:#1D4ED8;margin-top:2px;"></i><span><strong>Reference:</strong> <a href="' + url + '" target="_blank" rel="noopener">' + escapeHtml(item.title) + '</a></span></div>';
+              }).join('');
+            })
+            .catch(function() { return ''; })
+        );
+      }
+
+      if (!tasks.length) {
+        box.style.display = 'none';
+        return;
+      }
+
+      Promise.all(tasks).then(function(htmlParts) {
+        var combined = htmlParts.filter(Boolean).join('');
+        if (combined) {
+          statusEl.textContent = 'Live verified';
+          itemsEl.innerHTML = combined;
+        } else {
+          statusEl.textContent = 'Offline fallback';
+          itemsEl.innerHTML = '<div class="live-api-item"><i class="ti ti-shield-check" style="color:#1D4ED8;"></i><span>Local pattern check completed (live lookup unavailable).</span></div>';
+        }
+      });
     }
 
     var lastResult = null;
@@ -2262,13 +2533,17 @@
       }
       errorEl.style.display = 'none';
 
+      var card = document.querySelector('.checker-card');
       var btn = document.getElementById('checkBtn');
       btn.disabled = true;
-      btn.innerHTML = '<svg class="icon spin" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9" /></svg> <span>Checking...</span>';
+      if (card) card.classList.add('scanning');
+      btn.innerHTML = '<svg class="icon spin" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9" /></svg> <span>Scanning...</span>';
 
       setTimeout(function() {
         runCheck(input);
+        runLiveApis(input);
         btn.disabled = false;
+        if (card) card.classList.remove('scanning');
         btn.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /><path d="M21 21l-6 -6" /></svg> <span>Check it now</span>';
       }, 450);
     }
@@ -2280,13 +2555,14 @@
       var label = document.getElementById('resultLabel');
       var score = document.getElementById('resultScore');
       var text = document.getElementById('resultText');
+      var phrasesEl = document.getElementById('matchedPhrases');
       var signalsEl = document.getElementById('resultSignals');
       var tips = document.getElementById('resultTips');
       var guideEl = document.getElementById('resultGuide');
       var bar = document.getElementById('trustBar');
       var percentLabel = document.getElementById('trustPercentLabel');
 
-      var verdict, iconClass, textColor, bgColor, borderColor, iconBg, scoreStyle, desc, trustPct, tipList, signalList, guide0 = null;
+      var verdict, iconClass, textColor, bgColor, borderColor, iconBg, scoreStyle, desc, trustPct, tipList, signalList, keywords = [], guide0 = null;
 
       if (input.length < 30) {
         verdict = 'TOO SHORT TO ASSESS';
@@ -2304,6 +2580,7 @@
         var analysis = analyzeText(input);
         trustPct = analysis.score;
         signalList = analysis.signals;
+        keywords = analysis.keywords;
         guide0 = analysis.guide;
 
         if (trustPct < 35) {
@@ -2351,11 +2628,20 @@
       score.style.cssText = scoreStyle;
       text.textContent = desc;
       bar.style.width = '0%';
-      setTimeout(function() {
-        bar.style.width = trustPct + '%';
-      }, 40);
+      setTimeout(function() { bar.style.width = trustPct + '%'; }, 40);
       bar.style.background = trustPct < 35 ? '#EF4444' : trustPct < 65 ? '#F59E0B' : '#10B981';
-      percentLabel.textContent = trustPct + '%';
+
+      var currentPct = 0;
+      var stepVal = Math.max(1, Math.ceil(trustPct / 18));
+      var pctTimer = setInterval(function() {
+        currentPct = Math.min(trustPct, currentPct + stepVal);
+        percentLabel.textContent = currentPct + '%';
+        if (currentPct >= trustPct) clearInterval(pctTimer);
+      }, 22);
+
+      phrasesEl.innerHTML = keywords.length ?
+        keywords.map(function(kw) { return '<span class="phrase-pill">Flagged: "' + escapeHtml(kw) + '"</span>'; }).join('') :
+        '';
 
       signalsEl.innerHTML = signalList.map(function(s) {
         return '<div class="signal-item">' + svgIcon(s.icon) + '<span>' + s.label + '</span></div>';
