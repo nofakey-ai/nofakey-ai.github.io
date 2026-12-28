@@ -1,15 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="nfFavBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1E3A8A"/>
-      <stop offset="55%" stop-color="#2563EB"/>
-      <stop offset="100%" stop-color="#06B6D4"/>
+    <linearGradient id="nfHexGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="50%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#10B981"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="url(#nfFavBg)"/>
-  <path d="M16 44V22L28 40V22" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M16 22C24 12 40 12 48 21" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="3 3.5"/>
-  <path d="M46 15L47.8 19.2L52 21L47.8 22.8L46 27L44.2 22.8L40 21L44.2 19.2L46 15Z" fill="#38BDF8"/>
-  <path d="M51 12C54.5 14.5 56 18.5 55.5 22.5" stroke="#BAE6FD" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="38" cy="37" r="4" fill="#38BDF8"/>
+  <rect width="64" height="64" rx="16" fill="#0B0D18"/>
+  <path d="M32 7L53 16.5V31.5C53 44.2 44.1 54.4 32 57.5C19.9 54.4 11 44.2 11 31.5V16.5L32 7Z" fill="url(#nfHexGrad)" fill-opacity="0.18" stroke="url(#nfHexGrad)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M21 32.5H26.5L30 24L34.5 39L38 31H43" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
