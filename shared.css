@@ -38,7 +38,7 @@ html { scroll-behavior: smooth; }
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   background: var(--gray-50);
   color: var(--gray-900);
   line-height: 1.6;
@@ -82,7 +82,7 @@ nav.scrolled, nav#navbar.scrolled {
   gap: 10px;
   text-decoration: none;
   color: var(--white);
-  font-family: 'Syne', sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   font-weight: 800;
   font-size: 20px;
   letter-spacing: -0.02em;
@@ -324,7 +324,7 @@ nav.scrolled, nav#navbar.scrolled {
 }
 
 .page-hero h1 {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   font-size: clamp(2.1rem, 4.8vw, 3.3rem);
   font-weight: 800; line-height: 1.15;
   letter-spacing: -0.025em;
